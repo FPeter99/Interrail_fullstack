@@ -1,0 +1,15 @@
+<svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Benelux: Belgium (left diagonal), Netherlands (top-right), Luxembourg (bottom-right) -->
+  <!-- Belgium vertical left third -->
+  <rect x="0" y="0" width="3.6" height="24" fill="#1D1D1D"/>
+  <rect x="3.6" y="0" width="3.6" height="24" fill="#FECA00"/>
+  <rect x="7.2" y="0" width="3.8" height="24" fill="#E31D1C"/>
+  <!-- Netherlands top-right -->
+  <rect x="11" y="0" width="21" height="4" fill="#AE1C28"/>
+  <rect x="11" y="4" width="21" height="4" fill="#FFFFFF"/>
+  <rect x="11" y="8" width="21" height="4" fill="#21468B"/>
+  <!-- Luxembourg bottom-right -->
+  <rect x="11" y="12" width="21" height="4" fill="#ED2939"/>
+  <rect x="11" y="16" width="21" height="4" fill="#FFFFFF"/>
+  <rect x="11" y="20" width="21" height="4" fill="#00A1DE"/>
+</svg>
