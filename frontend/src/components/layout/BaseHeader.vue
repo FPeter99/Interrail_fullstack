@@ -1,83 +1,114 @@
 <script setup>
-import {
-  NavigationMenu,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuItem,
-  navigationMenuTriggerStyle
-} from '@components/ui/navigation-menu'
-import { Sheet, SheetContent, SheetTrigger } from '@components/ui/sheet'
+import { ref } from 'vue'
+import { useRoute } from 'vue-router'
+import { Menu, X, Globe, MapPin, Home } from '@lucide/vue'
 
-const title = import.meta.env.VITE_APP_NAME
+const route = useRoute()
+const mobileMenuOpen = ref(false)
 
-const links = [
-  {
-    label: 'Page',
-    to: '#'
-  }
+const navLinks = [
+  { label: 'Főoldal', to: '/', icon: Home },
+  { label: 'Globális bérlet', to: '/passes/global', icon: Globe },
+  { label: 'Egyországos bérletek', to: '/countries', icon: MapPin },
 ]
+
+function isLinkActive(to) {
+  if (to === '/') return route.path === '/'
+  if (to === '/countries') {
+    return route.path === '/countries' || (route.path.startsWith('/passes/') && route.path !== '/passes/global')
+  }
+  return route.path === to
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen.value = false
+}
 </script>
 
 <template>
-  <header class="bg-white">
-    <div class="flex justify-between p-3 border-b-2 flex-wrap">
-      <RouterLink to="/" class="flex items-center space-x-3">
-        <span class="self-center text-2xl font-semibold">{{ title }}</span>
-      </RouterLink>
-      <Sheet>
-        <SheetTrigger asChild>
-          <button variant="outline" size="icon" class="lg:hidden">
-            <svg
-              class="h-6 w-6"
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="4" x2="20" y1="12" y2="12" />
-              <line x1="4" x2="20" y1="6" y2="6" />
-              <line x1="4" x2="20" y1="18" y2="18" />
-            </svg>
-            <span class="sr-only">Navigációs menü</span>
-          </button>
-        </SheetTrigger>
-        <SheetContent side="left">
-          <RouterLink to="/" class="mr-6 hidden lg:flex">
-            <span class="sr-only">{{ title }}</span>
-          </RouterLink>
-          <div class="grid gap-2 py-6">
-            <RouterLink
-              v-for="link of links"
-              :key="link.to"
-              :to="link.to"
-              class="flex w-full items-center py-2 text-lg font-semibold"
-            >
-              {{ link.label }}
-            </RouterLink>
+  <header class="sticky top-0 z-40 bg-[#140a33] text-white border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-18 gap-4">
+        <!-- Brand -->
+        <RouterLink
+          to="/"
+          class="flex items-center gap-3 rounded-lg py-1 pr-2 group"
+          aria-label="Interrail főoldal"
+          @click="closeMobileMenu"
+        >
+          <span
+            class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#febc22] text-[#140a33] font-extrabold text-sm tracking-tight shadow-sm motion-safe:transition-transform motion-safe:group-hover:scale-105"
+            aria-hidden="true"
+          >
+            IR
+          </span>
+          <div class="flex flex-col leading-none">
+            <span class="text-xl font-extrabold tracking-tight text-white">
+              Inter<span class="text-[#febc22]">rail</span>
+            </span>
+            <span class="text-[11px] font-medium text-white/75 tracking-wide hidden sm:block">
+              Európai vasúti bérletek
+            </span>
           </div>
-        </SheetContent>
-      </Sheet>
-      <NavigationMenu class="hidden lg:block">
-        <NavigationMenuList>
-          <NavigationMenuItem v-for="link of links" :key="link.to">
-            <RouterLink v-slot="{ isActive, href, navigate }" :to="link.to" custom>
-              <NavigationMenuLink
-                :active="isActive"
-                :href
-                :class="navigationMenuTriggerStyle()"
-                @click="navigate"
-              >
-                {{ link.label }}
-              </NavigationMenuLink>
-            </RouterLink>
-          </NavigationMenuItem>
-        </NavigationMenuList>
-      </NavigationMenu>
+        </RouterLink>
+
+        <!-- Desktop navigation -->
+        <nav aria-label="Fő navigáció" class="hidden md:flex items-center gap-1">
+          <RouterLink
+            v-for="link in navLinks"
+            :key="link.to"
+            :to="link.to"
+            :aria-current="isLinkActive(link.to) ? 'page' : undefined"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold motion-safe:transition-colors"
+            :class="
+              isLinkActive(link.to)
+                ? 'bg-[#febc22] text-[#140a33]'
+                : 'text-white/90 hover:bg-white/10 hover:text-white'
+            "
+          >
+            <component :is="link.icon" class="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{{ link.label }}</span>
+          </RouterLink>
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:bg-white/10 cursor-pointer"
+          :aria-expanded="mobileMenuOpen"
+          aria-controls="mobile-nav-menu"
+          aria-label="Navigációs menü megnyitása vagy bezárása"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+        >
+          <X v-if="mobileMenuOpen" class="w-6 h-6" aria-hidden="true" />
+          <Menu v-else class="w-6 h-6" aria-hidden="true" />
+        </button>
+      </div>
     </div>
+
+    <!-- Mobile navigation drawer -->
+    <nav
+      v-show="mobileMenuOpen"
+      id="mobile-nav-menu"
+      aria-label="Mobil navigáció"
+      class="md:hidden bg-[#1c1045] border-t border-white/10 px-4 py-3 space-y-1.5"
+    >
+      <RouterLink
+        v-for="link in navLinks"
+        :key="link.to"
+        :to="link.to"
+        :aria-current="isLinkActive(link.to) ? 'page' : undefined"
+        class="flex items-center gap-3 px-4 py-3 rounded-lg text-base font-semibold motion-safe:transition-colors"
+        :class="
+          isLinkActive(link.to)
+            ? 'bg-[#febc22] text-[#140a33]'
+            : 'text-white hover:bg-white/10'
+        "
+        @click="closeMobileMenu"
+      >
+        <component :is="link.icon" class="w-5 h-5 shrink-0" aria-hidden="true" />
+        <span>{{ link.label }}</span>
+      </RouterLink>
+    </nav>
   </header>
 </template>
