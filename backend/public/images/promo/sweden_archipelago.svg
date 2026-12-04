@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140a33"/>
+      <stop offset="68%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.65"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#fde047" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="600" cy="310" r="240" fill="url(#glow)"/>
+  <circle cx="600" cy="310" r="68" fill="#fde047" opacity="0.92"/>
+  
+  <path d="M0,260 L210,330 L420,440 L480,460 L720,460 L820,350 L1020,250 L1200,290 L1200,675 L0,675 Z" fill="#1e3a8a"/>
+  <path d="M0,340 L260,420 L460,480 L760,480 L940,390 L1200,330 L1200,675 L0,675 Z" fill="#172554"/>
+  <rect x="0" y="470" width="1200" height="205" fill="#2563eb" opacity="0.85"/>
+  <ellipse cx="600" cy="520" rx="190" ry="12" fill="#fde047" opacity="0.35"/>
+  <ellipse cx="600" cy="555" rx="120" ry="7" fill="#fde047" opacity="0.25"/>
+
+  <!-- Viaduct & sleek Interrail train silhouette -->
+  <path d="M0,560 L1200,560 L1200,675 L0,675 Z" fill="#0f172a"/>
+  <g fill="#140a33" opacity="0.45">
+    <path d="M70,675 L70,605 A45,45 0 0,1 160,605 L160,675 Z"/>
+    <path d="M210,675 L210,605 A45,45 0 0,1 300,605 L300,675 Z"/>
+    <path d="M350,675 L350,605 A45,45 0 0,1 440,605 L440,675 Z"/>
+    <path d="M490,675 L490,605 A45,45 0 0,1 580,605 L580,675 Z"/>
+    <path d="M630,675 L630,605 A45,45 0 0,1 720,605 L720,675 Z"/>
+    <path d="M770,675 L770,605 A45,45 0 0,1 860,605 L860,675 Z"/>
+    <path d="M910,675 L910,605 A45,45 0 0,1 1000,605 L1000,675 Z"/>
+    <path d="M1050,675 L1050,605 A45,45 0 0,1 1140,605 L1140,675 Z"/>
+  </g>
+  <rect x="0" y="553" width="1200" height="7" fill="#fde047" opacity="0.85"/>
+  <!-- Train carriages -->
+  <g transform="translate(260, 520)">
+    <path d="M0,33 L28,6 Q38,0 56,0 L215,0 L215,33 Z" fill="#f8fafc"/>
+    <rect x="225" y="0" width="210" height="33" rx="3" fill="#f8fafc"/>
+    <rect x="445" y="0" width="210" height="33" rx="3" fill="#f8fafc"/>
+    <rect x="15" y="21" width="640" height="5" fill="#febc22"/>
+    <g fill="#140a33">
+      <polygon points="34,7 66,7 66,18 22,18"/>
+      <rect x="78" y="7" width="34" height="11" rx="2"/>
+      <rect x="122" y="7" width="34" height="11" rx="2"/>
+      <rect x="166" y="7" width="34" height="11" rx="2"/>
+      <rect x="242" y="7" width="36" height="11" rx="2"/>
+      <rect x="290" y="7" width="36" height="11" rx="2"/>
+      <rect x="338" y="7" width="36" height="11" rx="2"/>
+      <rect x="386" y="7" width="36" height="11" rx="2"/>
+      <rect x="462" y="7" width="36" height="11" rx="2"/>
+      <rect x="510" y="7" width="36" height="11" rx="2"/>
+      <rect x="558" y="7" width="36" height="11" rx="2"/>
+      <rect x="606" y="7" width="36" height="11" rx="2"/>
+    </g>
+  </g>
+</svg>
