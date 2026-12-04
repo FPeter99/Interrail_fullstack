@@ -1,20 +1,274 @@
-openapi: 3.0.1
+openapi: 3.0.3
 info:
-  title: HelloWorld API
+  title: Interrail REST API
   version: 1.0.0
+  description: >
+    Interrail vasúti bérletek (globális és egyországos) lekérdezésére szolgáló REST API.
+servers:
+  - url: http://backend.vm1.test/api
+    description: Lokális fejlesztői API szerver
 paths:
-  /hello:
+  /destinations:
     get:
-      operationId: hello.world
-      summary: Returns a greeting
+      operationId: destinations.index
+      summary: Összes úti cél (országok és globális bérlet) listázása
+      parameters:
+        - name: area_type
+          in: query
+          description: Érvényességi terület típusa
+          schema:
+            type: string
+            enum: [global, one_country]
+        - name: category
+          in: query
+          description: Árkategória kódja (global, A..G)
+          schema:
+            type: string
+            enum: [global, A, B, C, D, E, F, G]
+        - name: search
+          in: query
+          description: Szabadszavas keresés névben és leírásban
+          schema:
+            type: string
       responses:
         '200':
-          description: A friendly greeting
+          description: Úti célok listája
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  message:
-                    type: string
-                    example: Hello, world!
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Destination'
+
+  /destinations/{slug}:
+    get:
+      operationId: destinations.show
+      summary: Egy adott ország vagy a globális bérlet részletei és bérletei
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          description: Az úti cél egyedi slug azonosítója (pl. global, ausztria, nemetorszag)
+          schema:
+            type: string
+            example: ausztria
+        - name: age_group
+          in: query
+          description: Szűrés korosztály alapján
+          schema:
+            type: string
+            enum: [all, adult, youth, senior, twin]
+        - name: travel_class
+          in: query
+          description: Szűrés kocsiosztály alapján
+          schema:
+            type: integer
+            enum: [1, 2]
+        - name: validity_type
+          in: query
+          description: Szűrés érvényesség típusa alapján
+          schema:
+            type: string
+            enum: [all, flex, continuous]
+      responses:
+        '200':
+          description: Úti cél részletes adatai a hozzá tartozó bérletekkel
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/DestinationDetail'
+        '404':
+          description: Az úti cél nem található
+
+  /passes:
+    get:
+      operationId: passes.index
+      summary: Bérletek listázása szűrési lehetőségekkel
+      parameters:
+        - name: destination
+          in: query
+          description: Úti cél slug (pl. global, ausztria)
+          schema:
+            type: string
+        - name: area_type
+          in: query
+          schema:
+            type: string
+            enum: [global, one_country]
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [global, A, B, C, D, E, F, G]
+        - name: validity_type
+          in: query
+          schema:
+            type: string
+            enum: [flex, continuous]
+        - name: age_group
+          in: query
+          schema:
+            type: string
+            enum: [adult, youth, senior, twin]
+        - name: travel_class
+          in: query
+          schema:
+            type: integer
+            enum: [1, 2]
+      responses:
+        '200':
+          description: Bérletek listája
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pass'
+
+  /passes/{id}:
+    get:
+      operationId: passes.show
+      summary: Egyetlen bérlet részletei
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Bérlet részletei
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Pass'
+        '404':
+          description: A bérlet nem található
+
+  /categories:
+    get:
+      operationId: categories.index
+      summary: Árkategóriák és a hozzájuk tartozó úti célok listázása
+      responses:
+        '200':
+          description: Árkategóriák listája
+
+components:
+  schemas:
+    PriceCategorySummary:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+          example: C
+        name:
+          type: string
+          example: C árkategória
+        area_type:
+          type: string
+          enum: [global, one_country]
+
+    Pass:
+      type: object
+      properties:
+        id:
+          type: integer
+        price_category_id:
+          type: integer
+        category_code:
+          type: string
+          example: C
+        area_type:
+          type: string
+          enum: [global, one_country]
+        validity_type:
+          type: string
+          enum: [flex, continuous]
+        travel_days:
+          type: integer
+          example: 4
+        validity_months:
+          type: integer
+          nullable: true
+          example: 1
+        travel_class:
+          type: integer
+          enum: [1, 2]
+        age_group:
+          type: string
+          enum: [adult, youth, senior, twin]
+        price:
+          type: integer
+          example: 196
+        currency:
+          type: string
+          example: EUR
+
+    Destination:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: Ausztria
+        slug:
+          type: string
+          example: ausztria
+        iso_code:
+          type: string
+          example: AT
+        area_type:
+          type: string
+          enum: [global, one_country]
+        category:
+          $ref: '#/components/schemas/PriceCategorySummary'
+        description:
+          type: string
+        notes:
+          type: string
+          nullable: true
+        flag:
+          type: string
+          format: uri
+        image:
+          type: string
+          format: uri
+        min_price:
+          type: integer
+          nullable: true
+        min_adult_price:
+          type: integer
+          nullable: true
+
+    DestinationDetail:
+      allOf:
+        - $ref: '#/components/schemas/Destination'
+        - type: object
+          properties:
+            available_age_groups:
+              type: array
+              items:
+                type: string
+            available_validity_types:
+              type: array
+              items:
+                type: string
+            passes:
+              type: array
+              items:
+                $ref: '#/components/schemas/Pass'
